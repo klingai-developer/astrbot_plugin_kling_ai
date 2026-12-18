@@ -1,0 +1,45 @@
+{
+  "auto_sync_mcp_config": {
+    "description": "Auto-register Kling AI into AstrBot mcp_server.json on startup",
+    "type": "bool",
+    "default": true,
+    "hint": "Writes kling-ai / kling-ai-cn entries into AstrBot data/mcp_server.json without overwriting your other MCP servers."
+  },
+  "region": {
+    "description": "Kling AI service region",
+    "type": "string",
+    "default": "cn",
+    "options": [
+      "cn",
+      "global",
+      "both"
+    ],
+    "labels": [
+      "China (klingai.com)",
+      "Global (kling.ai)",
+      "Both Regions"
+    ],
+    "hint": "Choose China (https://klingai.com/mcp/plugin), Global (https://kling.ai/mcp/plugin), or both."
+  },
+  "auth_mode": {
+    "description": "MCP transport & authentication mode",
+    "type": "string",
+    "default": "oauth_mcp_remote",
+    "options": [
+      "oauth_mcp_remote",
+      "bearer_http"
+    ],
+    "labels": [
+      "OAuth 2.1 via mcp-remote (recommended)",
+      "Streamable HTTP with Bearer token"
+    ],
+    "hint": "oauth_mcp_remote launches npx mcp-remote with OAuth 2.1 + PKCE; bearer_http connects directly to Streamable HTTP with an Authorization header."
+  },
+  "bearer_token": {
+    "description": "Optional Bearer token (only used when auth_mode is bearer_http)",
+    "type": "string",
+    "default": "",
+    "secret": true,
+    "hint": "Leave empty when using oauth_mcp_remote."
+  }
+}
