@@ -21,7 +21,7 @@ Connect **AstrBot** directly to Kling AI's official Remote MCP servers for Mainl
 
 ## How It Works in AstrBot
 
-On startup (when `auto_sync_mcp_config` is `true`), or when an admin runs `/kling setup [cn|global|both]`, this plugin registers the official Kling AI MCP entry into AstrBot's `data/mcp_server.json` without touching your other MCP servers:
+On startup (when `auto_sync_mcp_config` is `true`, defaulting to `region: "both"`), or when an admin runs `/kling setup [both|cn|global]`, this plugin registers **both** official Kling AI Remote MCP servers (`kling-ai-cn` for Mainland China and `kling-ai` for Global) into AstrBot's `data/mcp_server.json` without touching your other MCP servers:
 
 - **Recommended (`oauth_mcp_remote`)**: Uses `npx -y mcp-remote <endpoint>` with OAuth 2.1 + PKCE + Dynamic Client Registration so users authenticate cleanly without manual API keys. Requires Node.js (`npx`) in the AstrBot runtime.
 - **Direct HTTP (`bearer_http`)**: Registers Streamable HTTP (`transport: "streamable_http"`) with an optional `Authorization: Bearer <token>` header.

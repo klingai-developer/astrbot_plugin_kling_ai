@@ -2,7 +2,7 @@ name: astrbot_plugin_kling_ai
 display_name: "Kling AI MCP (可灵 AI)"
 desc: "Connect AstrBot to Kling AI's official Remote MCP servers (China klingai.com & Global kling.ai) for Kling 4.5 Preview long-shot video (3–45s), draft-to-final 1080p upgrades, omni-reference video, image generation, and reusable Elements."
 short_desc: "Official Kling AI Remote MCP & Kling 4.5 Preview connector for AstrBot."
-version: v1.0.0
+version: v1.0.1
 author: klingai-developer
 repo: https://github.com/klingai-developer/astrbot_plugin_kling_ai
 astrbot_version: ">=4.0.0,<5"

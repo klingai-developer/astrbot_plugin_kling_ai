@@ -39,7 +39,7 @@ class KlingAIMCPPlugin(Star):
             try:
                 names = sync_mcp_server_file(
                     self._mcp_json_path,
-                    region=str(self.config.get("region", "cn")),
+                    region=str(self.config.get("region", "both")),
                     auth_mode=str(self.config.get("auth_mode", "oauth_mcp_remote")),
                     bearer_token=str(self.config.get("bearer_token", "")),
                 )
@@ -55,7 +55,7 @@ class KlingAIMCPPlugin(Star):
     @kling.command("setup")
     async def setup(self, event: AstrMessageEvent, region: str = ""):
         """Register Kling AI Remote MCP into AstrBot mcp_server.json."""
-        target_region = (region or str(self.config.get("region", "cn"))).strip().lower()
+        target_region = (region or str(self.config.get("region", "both"))).strip().lower()
         if target_region not in VALID_REGIONS:
             yield event.plain_result(
                 f"Unsupported region '{target_region}'. Use one of: {', '.join(VALID_REGIONS)}."
@@ -87,7 +87,7 @@ class KlingAIMCPPlugin(Star):
         """Show registered Kling AI MCP endpoints and capabilities."""
         report = format_status_report(
             self._mcp_json_path,
-            region=str(self.config.get("region", "cn")),
+            region=str(self.config.get("region", "both")),
             auth_mode=str(self.config.get("auth_mode", "oauth_mcp_remote")),
         )
         yield event.plain_result(report)

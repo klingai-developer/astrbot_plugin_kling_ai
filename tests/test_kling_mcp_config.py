@@ -36,6 +36,15 @@ class KlingMCPConfigTests(unittest.TestCase):
         self.assertEqual(entry["url"], "https://kling.ai/mcp/plugin")
         self.assertEqual(entry["headers"], {"Authorization": "Bearer tok_123"})
 
+    def test_sync_default_registers_both_regions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mcp_file = Path(tmp) / "mcp_server.json"
+            updated = sync_mcp_server_file(mcp_file)
+            self.assertEqual(updated, ["kling-ai-cn", "kling-ai"])
+            data = json.loads(mcp_file.read_text(encoding="utf-8"))
+            self.assertIn("kling-ai-cn", data["mcpServers"])
+            self.assertIn("kling-ai", data["mcpServers"])
+
     def test_sync_file_roundtrip_and_status_report(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             mcp_file = Path(tmp) / "mcp_server.json"

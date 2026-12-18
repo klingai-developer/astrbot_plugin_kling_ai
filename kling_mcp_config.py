@@ -28,7 +28,7 @@ VALID_AUTH_MODES = ("oauth_mcp_remote", "bearer_http")
 
 def selected_regions(region: str) -> list[str]:
     """Expand a region setting into ordered endpoint keys."""
-    normalized = (region or "cn").strip().lower()
+    normalized = (region or "both").strip().lower()
     if normalized not in VALID_REGIONS:
         raise ValueError(
             f"Unsupported region {region!r}; expected one of {VALID_REGIONS}."
@@ -74,7 +74,7 @@ def build_server_entry(
 def merge_mcp_server_config(
     existing: dict[str, Any] | None,
     *,
-    region: str = "cn",
+    region: str = "both",
     auth_mode: str = "oauth_mcp_remote",
     bearer_token: str = "",
 ) -> tuple[dict[str, Any], list[str]]:
@@ -98,7 +98,7 @@ def merge_mcp_server_config(
 def sync_mcp_server_file(
     mcp_json_path: Path,
     *,
-    region: str = "cn",
+    region: str = "both",
     auth_mode: str = "oauth_mcp_remote",
     bearer_token: str = "",
 ) -> list[str]:

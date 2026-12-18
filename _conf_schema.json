@@ -8,18 +8,18 @@
   "region": {
     "description": "Kling AI service region",
     "type": "string",
-    "default": "cn",
+    "default": "both",
     "options": [
+      "both",
       "cn",
-      "global",
-      "both"
+      "global"
     ],
     "labels": [
+      "Both Regions (China + Global)",
       "China (klingai.com)",
-      "Global (kling.ai)",
-      "Both Regions"
+      "Global (kling.ai)"
     ],
-    "hint": "Choose China (https://klingai.com/mcp/plugin), Global (https://kling.ai/mcp/plugin), or both."
+    "hint": "Default 'both' registers both China (https://klingai.com/mcp/plugin) and Global (https://kling.ai/mcp/plugin)."
   },
   "auth_mode": {
     "description": "MCP transport & authentication mode",
